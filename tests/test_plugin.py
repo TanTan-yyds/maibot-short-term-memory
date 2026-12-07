@@ -110,12 +110,12 @@ async def test_create_modify_delete_and_persist(tmp_path: Path) -> None:
     assert created["memory"]["delete_condition"] == "大家不再提周六游戏时删除"
 
     prompt = plugin._build_injection_text()
-    assert prompt.startswith("短期记忆(短期记忆为全局显示")
+    assert prompt.startswith("[短期记忆规则]")
     assert (
-        f"{record_id}测试昵称（123456789）:在群里约大家周六打游戏"
+        f"{record_id} 测试昵称（123456789）:在群里约大家周六打游戏"
         "；删除条件：大家不再提周六游戏时删除"
     ) in prompt
-    assert "这个要你自行判断或者询问，也可以不写" in prompt
+    assert "【何时写入】" in prompt
 
     modified = await plugin.modify_short_term_memory(
         id=record_id,
@@ -147,7 +147,10 @@ async def test_create_modify_delete_and_persist(tmp_path: Path) -> None:
 
     deleted = await reloaded.delete_short_term_memory(id=record_id)
     assert deleted["success"] is True
-    assert reloaded._build_injection_text() == ""
+    prompt_after_delete = reloaded._build_injection_text()
+    assert prompt_after_delete.startswith("[短期记忆规则]")
+    assert "记忆清单（有效 0 条）：" in prompt_after_delete
+    assert record_id not in prompt_after_delete
     await reloaded.on_unload()
 
 
@@ -214,7 +217,7 @@ async def test_injection_shapes_are_valid(tmp_path: Path) -> None:
     replyer_result = await plugin.inject_replyer(**replyer_kwargs)
     assert replyer_result is not None
     prompt = replyer_result["modified_kwargs"]["extra_prompt"]
-    assert prompt.startswith("已有要求\n\n短期记忆(")
+    assert prompt.startswith("已有要求\n\n[短期记忆参考]")
     assert "小明（123456789）:忘记带钥匙" in prompt
 
     await plugin.on_unload()

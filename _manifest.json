@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "id": "github.tantan-yyds.short-term-memory",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "name": "短期记忆",
   "description": "全局短期记忆：注入使用规则与有效记忆，遗忘的记忆可按需检索并恢复。",
   "author": {

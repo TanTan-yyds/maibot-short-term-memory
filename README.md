@@ -1,6 +1,6 @@
 # 短期记忆插件
 
-[![MaiBot](https://img.shields.io/badge/MaiBot-1.3.x-blue)](https://github.com/Mai-with-u/MaiBot)
+[![MaiBot](https://img.shields.io/badge/MaiBot-1.4.x-blue)](https://github.com/Mai-with-u/MaiBot)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 为 MaiBot 提供全局短期记忆。每条记忆包含：
@@ -10,6 +10,12 @@
 - QQ 名/群昵称
 - 事情描述
 - 删除条件（可选）
+
+## 兼容性
+
+- MaiBot Core：1.3.0–1.4.99
+- 插件 SDK：2.16.0–2.23.99
+- 已在 MaiBot 1.4.9 / SDK 2.23.0 验证通过
 
 记忆会同时注入 Maisaka 的 Planner（规划组件）和 Replyer（回复组件）。注入提示词中的括号说明是给 AI 的使用约束：没有会话、准备使用定时任务等场景时，不要把这些短期记忆当作当前会话事实。
 
